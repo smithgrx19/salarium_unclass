@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Salarium</title>
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background-color: #121212;
+            color: #fff;
+        }
+        video.bg-video {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: auto;
+            z-index: -1;
+            object-fit: contain; max-height: 100vh; width: 100%; height: auto;
+        }
+            position: fixed;
+            right: 0;
+            bottom: 0;
+            min-width: 100%;
+            min-height: 100%;
+            z-index: -1;
+        }
+        header {
+            display: flex;
+            align-items: center;
+            padding: 10px 20px;
+            background-color: #1e1e1e;
+            border-bottom: 1px solid #333;
+        }
+        header img {
+            height: 40px;
+            margin-right: 20px;
+        }
+        nav {
+            display: flex;
+            gap: 15px;
+        }
+        nav a {
+            color: #ffc107;
+            text-decoration: none;
+            font-weight: bold;
+        }
+        nav a:hover {
+            text-decoration: underline;
+        }
+        section {
+            display: none;
+            padding: 40px;
+        }
+        section.active {
+            display: block;
+        }
+        h1.glow {
+            text-shadow: 0 0 5px #ffc107, 0 0 10px #ffc107, 0 0 20px #ffc107;
+        }
+        form input, form select {
+            padding: 10px;
+            width: 300px;
+            margin: 10px 0;
+            border: none;
+            border-radius: 5px;
+        }
+        form button {
+            padding: 10px 20px;
+            background-color: #ffc107;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+        form button:hover {
+            background-color: #e0a800;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+        table th, table td {
+            padding: 10px;
+            border: 1px solid #444;
+            text-align: left;
+        }
+    
+        section:not(#login) {
+            background-color: #121212;
+        }
+
+</style>
+</head>
+<body>
+    
+    <section id="login" class="active"><video class="bg-video" autoplay muted>
+        <source src="assets/salarium_intro.mp4" type="video/mp4">
+    </video>
+        <h1 class="glow">Welcome to Salarium</h1>
+        <form onsubmit="login(event)">
+            <input type="email" id="email" placeholder="Email" required><br>
+            <input type="password" id="password" placeholder="Password" required><br>
+            <button type="submit">Login</button>
+        </form>
+
+
+        <source src="assets/salarium_intro.mp4" type="video/mp4">
+    </video>
+        <h1 class="glow">Welcome to Salarium</h1>
+        <form onsubmit="login(event)">
+            <input type="email" id="email" placeholder="Email" required><br>
+            <input type="password" id="password" placeholder="Password" required><br>
+            <button type="submit">Login</button>
+        </form>
+
+
+    <h1 class="glow">Welcome to Salarium</h1>
+        <form onsubmit="login(event)">
+            <input type="email" id="email" placeholder="Email" required><br>
+            <input type="password" id="password" placeholder="Password" required><br>
+            <button type="submit">Login</button>
+        </form>
+    </section>
+
+    <header id="app-header" style="display:none;">
+        <img src="assets/salarium_logo.png" alt="Salarium Logo">
+        <nav style='flex: 1;'>
+            <a href="#" onclick="showPage('home')">Home</a>
+            <a href="#" onclick="showPage('employees')">Employees</a>
+            <a href="#" onclick="showPage('payroll')">Payroll</a>
+            <a href="#" onclick="showPage('reports')">Reports</a>
+            <a href="#" onclick="showPage('company')">Company</a>
+            <a href="#" onclick="showPage('settings')">Settings</a>
+            <a href="#" onclick="showPage('tax')">Tax Tables</a>
+            <a href="#" onclick="showPage('audit')">Audit Trail</a>
+            <a href="#" onclick="showPage('documents')">Documents</a>
+            <a href="#" style="margin-left:auto;" onclick="logout()">Logout</a>
+        </nav>
+    </header>
+
+    <section id="home">
+        <h1 class="glow">Admin Console</h1>
+        <p>Welcome to the Salarium Payroll Management System.</p>
+    </section>
+
+    <section id="employees">
+        <h1 class="glow">Employee Management</h1>
+        <form>
+            <input placeholder="First Name">
+            <input placeholder="Surname">
+<input placeholder="Employee ID">
+<input placeholder="ID Number">
+<input placeholder="Department">
+<input placeholder="Job Title">
+            <button type="button" onclick="saveEmployee()">Add Employee</button>
+        </form>
+        <table>
+            <tr><th>Name</th><th>Title</th><th>Actions</th></tr>
+            <tr><td>John Doe</td><td>Developer</td><td>Edit | Delete</td></tr>
+        </table>
+    </section>
+
+    <section id="payroll">
+        <h1 class="glow">Payroll Input</h1>
+        <form>
+            <h3 class="glow">Salaries</h3>
+            <input placeholder="Employee ID">
+            <input placeholder="Basic Salary">
+            <input placeholder="Bonus">
+            <input placeholder="Overtime">
+            <input placeholder="Medical Aid Benefit">
+            <input placeholder="Tax Paid">
+            <input placeholder="UIF Paid">
+            <h3 class="glow">Wages</h3>
+            <input placeholder="Employee ID">
+            <input placeholder="Wage Amount">
+            <input placeholder="Bonus">
+            <input placeholder="Overtime">
+            <input placeholder="Medical Aid">
+            <input placeholder="Tax Paid">
+            <input placeholder="UIF Paid">
+            <button>Submit Payroll</button>
+        </form>
+
+            <input placeholder="Employee ID">
+            <input placeholder="Basic Salary">
+            <input placeholder="Bonus">
+            <button>Submit Payroll</button>
+        </form>
+    </section>
+
+    <section id="reports">
+        <h3>Monthly Totals | PAYE Summary | Export Options</h3>
+        <h1 class="glow">Reports & Payslips</h1>
+        <p>Generate payroll reports and employee payslips here.</p>
+    </section>
+
+    <section id="company">
+        <h1 class="glow">Company Setup</h1>
+        <p>Company registration details, SARS numbers, bank info.</p>
+    </section>
+
+    <section id="settings">
+        <h3>Configure salary brackets, allowances, leave types and compliance checks</h3>
+        <form onsubmit="saveSettings(event)">
+            <input id="companyName" placeholder="Company Name" required><br>
+            <input id="companyLogo" placeholder="Logo URL"><br>
+            <input id="uifRate" placeholder="UIF Rate %" type="number" step="0.01"><br>
+            <input id="payAsYouEarn" placeholder="PAYE Threshold" type="number"><br>
+            <button type="submit">Save Settings</button>
+        </form>
+        <p id="settingsSavedMsg" style="color: #ffc107;"></p>
+
+        <h1 class="glow">System Settings</h1>
+        <p>Configure salary components, leave types, and tax preferences.</p>
+    </section>
+
+    <section id="tax">
+        <h3>Current SARS thresholds, contribution percentages, and lookup tables</h3>
+        <h1 class="glow">Tax Tables</h1>
+        <p>Current UIF, PAYE and SDL rates as per SARS.</p>
+    </section>
+
+    <section id="audit">
+        <h3>Action logs, user traceability, and timestamped edits</h3>
+        <h1 class="glow">Audit Trail</h1>
+        <p>Track all system actions for accountability.</p>
+    </section>
+
+    <section id="documents">
+        <h3>Digital file management, template uploading, payslip and IRP5 archival</h3>
+        <h1 class="glow">Document Centre</h1>
+        <p>Access payslips, contracts and IRP5s securely.</p>
+    </section>
+
+    <script>
+        
+        function saveSettings(event) {
+            event.preventDefault();
+            const config = {
+                companyName: document.getElementById('companyName').value,
+                companyLogo: document.getElementById('companyLogo').value,
+                uifRate: document.getElementById('uifRate').value,
+                payeThreshold: document.getElementById('payAsYouEarn').value
+            };
+            localStorage.setItem('salarium_settings', JSON.stringify(config));
+            document.getElementById('settingsSavedMsg').textContent = "Settings saved!";
+        }
+
+        function loadSettings() {
+            const config = JSON.parse(localStorage.getItem('salarium_settings') || "{}");
+            if (config.companyName) document.getElementById('companyName').value = config.companyName;
+            if (config.companyLogo) document.getElementById('companyLogo').value = config.companyLogo;
+            if (config.uifRate) document.getElementById('uifRate').value = config.uifRate;
+            if (config.payAsYouEarn) document.getElementById('payAsYouEarn').value = config.payAsYouEarn;
+        }
+
+        function saveEmployee() {
+            const empList = JSON.parse(localStorage.getItem('salarium_employees') || "[]");
+            const newEmp = {
+                first: document.querySelector('[placeholder="First Name"]').value,
+                last: document.querySelector('[placeholder="Surname"]').value,
+                id: document.querySelector('[placeholder="Employee ID"]').value,
+                natId: document.querySelector('[placeholder="ID Number"]').value,
+                dept: document.querySelector('[placeholder="Department"]').value,
+                title: document.querySelector('[placeholder="Job Title"]').value
+            };
+            empList.push(newEmp);
+            localStorage.setItem('salarium_employees', JSON.stringify(empList));
+            alert("Employee saved!");
+        }
+
+function showPage(id) {
+            document.querySelectorAll('section').forEach(sec => sec.classList.remove('active'));
+            document.getElementById(id).classList.add('active');
+        }
+
+        function login(event) {
+            event.preventDefault();
+            const email = document.getElementById('email').value;
+            const password = document.getElementById('password').value;
+            if (email === 'admin@salarium.co.za' && password === 'password') {
+                document.getElementById('login').classList.remove('active');
+                document.getElementById('app-header').style.display = 'flex';
+                showPage('home'); loadSettings();
+            } else {
+                alert('Invalid login. Try admin@salarium.co.za / password');
+            }
+        }
+
+        function logout() {
+            location.reload();
+        }
+    </script>
+</body>
+</html>
